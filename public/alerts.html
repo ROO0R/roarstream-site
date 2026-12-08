@@ -35,6 +35,18 @@
       letter-spacing: .02em;
     }
     .shiny-star { color: #c18a12; font-size: 15px; margin-right: 3px; }
+    .multi-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid #7fa8d9;
+      border-radius: 999px;
+      background: #e8f1fc;
+      color: #245a9b;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: .02em;
+    }
+    .multi-icon { color: #3b78c2; font-size: 14px; margin-right: 3px; }
     #count { color: #666; margin: 10px 0; font-size: 14px; }
     @media (max-width: 600px) { body { margin-top: 18px; } th, td { padding: 8px; } }
   </style>
@@ -55,6 +67,12 @@
   <table>
     <thead><tr><th>Keyword</th><th>Number</th><th>Description</th></tr></thead>
     <tbody id="items">
+      <!--
+        BADGES (can be used together, in either order, after the description):
+        SHINY: <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span>
+        MULTI: <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span>
+        Row attributes (optional): data-shiny="true" data-multi="true"
+      -->
       <tr><td class="key">random</td><td class="number">0</td><td>Picks a random alert from the list below.</td></tr>
       <tr><td class="key">ai</td><td class="number">61</td><td>Beavis and Butthead Beat Up AI. Well, now you did it. Hit A/C Unit.</td></tr>
       <tr><td class="key">ass</td><td class="number">21</td><td>I Kicked His Ass guy punch screen</td></tr>
@@ -67,11 +85,11 @@
       <tr><td class="key">disappointed</td><td class="number">60</td><td>I am very disappointed owl</td></tr>
       <tr><td class="key">dognut</td><td class="number">77</td><td>Dog Nut Button</td></tr>
       <tr><td class="key">dragon</td><td class="number">43</td><td>SUMMON A REAL DRAGON</td></tr>
-<tr data-shiny="true"><td class="key">dvd</td><td class="number">40</td><td>Space Jam DVD <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-multi="true"><td class="key">dvd</td><td class="number">40</td><td>Space Jam DVD <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">egghead</td><td class="number">79</td><td>Egghead Likes His Booky Book Nerd Patrol Weiner Patrol</td></tr>
       <tr><td class="key">ellen</td><td class="number">80</td><td>Ellen I love Your Hair Universe of Energy</td></tr>
       <tr><td class="key">enjoying</td><td class="number">2</td><td>Johnny Somali - Enjoying the Stream? Punch Head</td></tr>
-<tr data-shiny="true"><td class="key">enoughofthat</td><td class="number">6</td><td>Family Guy Ugh Enough of That Beat With Bat <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">enoughofthat</td><td class="number">6</td><td>Family Guy Ugh Enough of That Beat With Ba <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">fallin</td><td class="number">57</td><td>Base Jump Fall Into Stream</td></tr>
       <tr><td class="key">fatniss</td><td class="number">8</td><td>Fatniss I&#x27;m Scared Little Bitch Stabbed Me</td></tr>
       <tr><td class="key">figure</td><td class="number">51</td><td>Waynes World Figure Something Out Okay Thumbs Up</td></tr>
@@ -100,7 +118,7 @@
       <tr><td class="key">nuts</td><td class="number">76</td><td>DEEZ NUTS! HA GOT EM</td></tr>
       <tr><td class="key">obama</td><td class="number">44</td><td>Obama What The Heck Are You Talking About</td></tr>
       <tr><td class="key">patrick</td><td class="number">63</td><td>Big Iron Patrick Krusty Krab</td></tr>
-<tr data-shiny="true"><td class="key">pies</td><td class="number">9</td><td>Wonderful Day for Pies Deltarune <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">pies</td><td class="number">9</td><td>Wonderful Day for Pies Deltarune <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">pirate</td><td class="number">30</td><td>Pirate March</td></tr>
       <tr><td class="key">piss</td><td class="number">31</td><td>Foghorn Leghorn Piss Too Darn Loud Stealth Mission</td></tr>
       <tr><td class="key">poggers</td><td class="number">32</td><td>Chucky Cheese POGGERS</td></tr>
@@ -143,7 +161,7 @@
       <tr><td class="key">phone</td><td class="number">86</td><td>The Simpsons Here's a Phone Call Someone Who Cares 911</td></tr>
       <tr><td class="key">whatisthis</td><td class="number">87</td><td> Philomena Cunk saying "What the F*ck is this?" meme - Cunk on Life</td></tr>
       <tr><td class="key">boat</td><td class="number">88</td><td>Phil Swift Sawed This Boat in Half Flex Tape</td></tr>
-<tr data-shiny="true"><td class="key">highfive</td><td class="number">5</td><td>High Five! <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">highfive</td><td class="number">5</td><td>High Five! <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">hookers</td><td class="number">89</td><td>Futurama Dog Mascara Bunch of Hookers</td></tr>
       <tr><td class="key">giraffe</td><td class="number">90</td><td>I'm a Giraffe Mighty Morphin Power Rangers</td></tr>
       <tr><td class="key">grandfather</td><td class="number">91</td><td>Simpsons Can Your Grandfather Do This Old Jewish Man Dance</td></tr>
@@ -165,19 +183,19 @@
       <tr><td class="key">thetruth</td><td class="number">107</td><td>Family Guy NFL League Cheerleader Silence the Truth</td></tr>
       <tr><td class="key">mabel</td><td class="number">108</td><td>Mabel Tube Run Away Run Into Wall Parrot</td></tr>
       <tr><td class="key">goop</td><td class="number">109</td><td>Goop That Guy Nickelodeon Rat Cartoon</td></tr>
-<tr data-shiny="true"><td class="key">nicetouch</td><td class="number">110</td><td>Garfield Nice Touch! <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">nicetouch</td><td class="number">110</td><td>Garfield Nice Touch! <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">dogtreat</td><td class="number">111</td><td>Dog Treat - No Thank You</td></tr>
       <tr><td class="key">deer</td><td class="number">112</td><td>Deer Phil Collins Drum Kid Playset</td></tr>
       <tr><td class="key">lame</td><td class="number">113</td><td>Doki Doki Literature Clib DDLC Game Grumps Lame Girl Club</td></tr>
-<tr data-shiny="true"><td class="key">icecream</td><td class="number">114</td><td>Family Guy Herbert Car Tricked Out To Look Like an Ice Cream Truck <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">icecream</td><td class="number">114</td><td>Family Guy Herbert Car Tricked Out To Look Like an Ice Cream Truck <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">hail</td><td class="number">115</td><td>Hail to Gorbechov Pizza Hut</td></tr>
       <tr><td class="key">respect</td><td class="number">116</td><td> Soldier shouts at Pete Hegseth's group to 'maintain an atmosphere of silence and respect'</td></tr>
       <tr><td class="key">everyonebuthim</td><td class="number">117</td><td>Family Guy Hi Everyone But Him Wave</td></tr>
-<tr data-shiny="true"><td class="key">dontsaveher</td><td class="number">118</td><td>Don't Save Her Mario Song Princess <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">dontsaveher</td><td class="number">118</td><td>Don't Save Her Mario Song Princess <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
 <tr data-shiny="true"><td class="key">bikes</td><td class="number">119</td><td>Family Guy Scruff Mcgruff Crime Dog Bikes Fell <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">bingbong</td><td class="number">120</td><td>Fuck your life! Bing Bing! Bird</td></tr>
       <tr><td class="key">bi</td><td class="number">121</td><td>I had forgotten about Bisexuality Tidus Fayth FFX FF10</td></tr>
-<tr data-shiny="true"><td class="key">athiest</td><td class="number">122</td><td>Athiest.Mp4 <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+<tr data-shiny="true"><td class="key">athiest</td><td class="number">122</td><td>Athiest.Mp4 <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr>
 <tr data-shiny="true"><td class="key">over</td><td class="number">123</td><td>Christmas is Already Over Shenmu <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">johnson</td><td class="number">124</td><td>Grand Theft Auto 5 GTAVI Put Your Johnson Away Please Lester</td></tr>
       <tr><td class="key">hard</td><td class="number">125</td><td>Simple and Clean It's Hard Link</td></tr>
@@ -186,7 +204,7 @@
       <tr><td class="key">stink</td><td class="number">128</td><td>Family Guy Stink of the Day Horse Cleveland Bath Tub Gag</td></tr>
 <tr data-shiny="true"><td class="key">stophand</td><td class="number">129</td><td>Family Guy You're Supposed to Stop For My Hand Crossing Guard <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
     <tr><td class="key">slacks</td><td class="number">130</td><td>Family Guy Joe Chris Want Blue Jeans GETTING SLACKS!</td></tr>
-<tr data-shiny="true"><td class="key">congratulations</td><td class="number">131</td><td>Neon Genesis Evangelion Congratulations! <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> MULTI</span></td></tr>
+<tr data-multi="true"><td class="key">congratulations</td><td class="number">131</td><td>Neon Genesis Evangelion Congratulations! <span class="multi-badge" title="This alert has multiple versions"><span class="multi-icon">❖</span> MULTI</span></td></tr> <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
     <tr><td class="key">score</td><td class="number">132</td><td>The Time Machine Musical Would You Like to Hear a Selection of the Score? No</td></tr>
     <tr><td class="key">lebron</td><td class="number">133</td><td>Lebron James Kid</td></tr>
     <tr><td class="key">coward</td><td class="number">134</td><td>The Simpsons - Would a coward do THIS? Bye! Snake SMRPG Mario</td></tr>
@@ -231,4 +249,3 @@
   </script>
 </body>
 </html>
-
