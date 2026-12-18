@@ -24,6 +24,9 @@
     tbody tr:nth-child(even) { background: #f9fafb; }
     td.key { font-weight: bold; white-space: nowrap; }
     td.category { color: #245a9b; }
+    td.source { white-space: nowrap; width: 1%; }
+    .yt-link { color: #245a9b; text-decoration: none; font-weight: bold; font-size: 14px; }
+    .yt-link:hover { text-decoration: underline; }
     .copy-key { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; font-weight: bold; color: inherit; text-align: left; }
     .copy-key:hover { color: #245a9b; text-decoration: underline; }
     .copy-key.copied { color: #2c7a43; }
@@ -52,7 +55,7 @@
   <p id="count" aria-live="polite">Loading sounds…</p>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Keyword</th><th>Category</th><th>Description</th></tr></thead>
+    <thead><tr><th>Keyword</th><th>Category</th><th>Description</th><th>Source</th></tr></thead>
     <tbody id="items"></tbody>
   </table>
   </div>
@@ -69,6 +72,15 @@
     async function copyText(text) {
       try { await navigator.clipboard.writeText(text); return true; }
       catch { return false; }
+    }
+
+    function buildSearchQuery(sound) {
+      const category = sound.category === "Unknown" ? "" : sound.category;
+      const description = (sound.description || "")
+        .replace(/^["']+|["']+$/g, "")
+        .replace(/[']/g, "")
+        .trim();
+      return `${category} ${description}`.trim();
     }
 
     function makeRow(sound) {
@@ -100,7 +112,19 @@
       const desc = document.createElement("td");
       desc.textContent = sound.description;
 
-      tr.append(key, cat, desc);
+      const src = document.createElement("td");
+      src.className = "source";
+      const link = document.createElement("a");
+      link.className = "yt-link";
+      link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(buildSearchQuery(sound));
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Search YouTube";
+      link.title = "Search YouTube for the probable source of this sound";
+      src.appendChild(link);
+
+      tr.append(key, cat, desc, src);
+      tr.dataset.search = (sound.name + " " + sound.category + " " + sound.description).toLowerCase();
       tr.dataset.name = sound.name.toLowerCase();
       tr.dataset.order = sound.order;
       return tr;
@@ -110,7 +134,7 @@
       const query = search.value.trim().toLowerCase();
       let visible = 0;
       for (const row of rows) {
-        const matches = row.textContent.toLowerCase().includes(query);
+        const matches = row.dataset.search.includes(query);
         row.hidden = !matches;
         if (matches) visible++;
       }
