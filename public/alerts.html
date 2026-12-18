@@ -53,6 +53,9 @@
     /* ===== BONKERS CHRISTMAS MODE ===== */
     .xmas-toggle { display: inline-block; margin: 0 0 12px 16px; padding: 8px 14px; font-size: 14px; font-weight: bold; border: 2px solid #245a9b; border-radius: 999px; background: white; color: #245a9b; cursor: pointer; }
     .xmas-toggle:hover { background: #e8f1fc; }
+    .xmas-remember { display: inline-block; margin: 0 0 12px 12px; font-size: 14px; cursor: pointer; }
+    .xmas-remember input { margin-right: 6px; }
+    body.xmas .xmas-remember { background: #ffff00; color: #d40000; padding: 5px 12px; border: 3px dashed #ff00cc; border-radius: 999px; font-weight: bold; }
     body.xmas { background: repeating-linear-gradient(45deg, #ff1a1a 0 20px, #00c43a 20px 40px, #ffffff 40px 60px); font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; color: #ffff00; }
     body.xmas .back-link { color: #ffffff; background: #ff00cc; padding: 6px 12px; border: 3px dashed #ffff00; border-radius: 12px; text-shadow: 2px 2px #000; }
     body.xmas .xmas-toggle { background: #ffff00; color: #d40000; border: 4px dotted #ff00cc; box-shadow: 4px 4px 0 #00a000; font-size: 16px; }
@@ -86,8 +89,13 @@
   </style>
 </head>
 <body class="xmas">
+  <script>
+    // Apply a saved "off" choice immediately so the page doesn't flash garish first.
+    try { if (localStorage.getItem("roarstream-xmas") === "off") document.body.classList.remove("xmas"); } catch (e) {}
+  </script>
   <a class="back-link" href="https://roarstream.com">&larr; Back to Roarstream.com</a>
   <button id="xmas-toggle" class="xmas-toggle" type="button" aria-pressed="true">Turn off Christmas Mode</button>
+  <label class="xmas-remember"><input type="checkbox" id="xmas-remember"> Remember my choice</label>
   <h1>Soundboard List</h1>
   <p class="subtitle">Search by keyword, number, or description.</p>
   <div class="controls">
@@ -290,11 +298,35 @@
     sortRows(); // apply the default sort on load
     filterRows();
 
+    const XMAS_KEY = "roarstream-xmas";
     const xmasBtn = document.getElementById("xmas-toggle");
-    xmasBtn.addEventListener("click", () => {
-      const on = document.body.classList.toggle("xmas");
+    const remember = document.getElementById("xmas-remember");
+
+    function applyXmas(on) {
+      document.body.classList.toggle("xmas", on);
       xmasBtn.setAttribute("aria-pressed", on);
-      xmasBtn.textContent = on ? "Turn off Christmas Mode" : "🎄 Enable BONKERS CHRISTMAS MODE";
+      xmasBtn.textContent = on ? "Turn off Christmas Mode" : "🎄 Enable CHRISTMAS MODE";
+    }
+    function saveXmas() {
+      try { localStorage.setItem(XMAS_KEY, document.body.classList.contains("xmas") ? "on" : "off"); } catch (e) {}
+    }
+    function forgetXmas() {
+      try { localStorage.removeItem(XMAS_KEY); } catch (e) {}
+    }
+
+    let savedXmas = null;
+    try { savedXmas = localStorage.getItem(XMAS_KEY); } catch (e) {}
+    if (savedXmas === "on" || savedXmas === "off") {
+      applyXmas(savedXmas === "on");
+      remember.checked = true;
+    }
+
+    xmasBtn.addEventListener("click", () => {
+      applyXmas(!document.body.classList.contains("xmas"));
+      if (remember.checked) saveXmas();
+    });
+    remember.addEventListener("change", () => {
+      if (remember.checked) saveXmas(); else forgetXmas();
     });
   </script>
 </body>
