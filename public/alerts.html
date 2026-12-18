@@ -305,7 +305,7 @@
     function applyXmas(on) {
       document.body.classList.toggle("xmas", on);
       xmasBtn.setAttribute("aria-pressed", on);
-      xmasBtn.textContent = on ? "Turn off Christmas Mode" : "🎄 Enable CHRISTMAS MODE";
+      xmasBtn.textContent = on ? "Turn off Christmas Mode" : "🎄 Enable BONKERS CHRISTMAS MODE";
     }
     function saveXmas() {
       try { localStorage.setItem(XMAS_KEY, document.body.classList.contains("xmas") ? "on" : "off"); } catch (e) {}
