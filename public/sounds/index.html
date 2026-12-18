@@ -23,7 +23,6 @@
     th { background: #e9edf2; }
     tbody tr:nth-child(even) { background: #f9fafb; }
     td.key { font-weight: bold; white-space: nowrap; }
-    td.number { font-variant-numeric: tabular-nums; width: 70px; }
     td.category { color: #245a9b; }
     .copy-key { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; font-weight: bold; color: inherit; text-align: left; }
     .copy-key:hover { color: #245a9b; text-decoration: underline; }
@@ -38,12 +37,12 @@
 <body>
   <a class="back-link" href="https://roarstream.com">&larr; Back to Roarstream.com</a>
   <h1>Sound Alerts List</h1>
-  <p class="subtitle" id="subtitle">Search by keyword, number, category, or description. Click a keyword to copy it.</p>
+  <p class="subtitle" id="subtitle">Search by keyword, category, or description. Click a keyword to copy it.</p>
   <div class="controls">
     <input id="search" type="search" placeholder="Search the list…" aria-label="Search sound alerts list">
     <select id="sort" aria-label="Sort list">
-      <option value="number">Sort by Number</option>
       <option value="alpha">Sort by Name</option>
+      <option value="newest">Sort by Newest</option>
     </select>
   </div>
   <div class="options">
@@ -53,7 +52,7 @@
   <p id="count" aria-live="polite">Loading sounds…</p>
   <div class="table-wrap">
   <table>
-    <thead><tr><th>Keyword</th><th>Number</th><th>Category</th><th>Description</th></tr></thead>
+    <thead><tr><th>Keyword</th><th>Category</th><th>Description</th></tr></thead>
     <tbody id="items"></tbody>
   </table>
   </div>
@@ -94,10 +93,6 @@
       });
       key.appendChild(btn);
 
-      const num = document.createElement("td");
-      num.className = "number";
-      num.textContent = sound.number;
-
       const cat = document.createElement("td");
       cat.className = "category";
       cat.textContent = sound.category;
@@ -105,9 +100,9 @@
       const desc = document.createElement("td");
       desc.textContent = sound.description;
 
-      tr.append(key, num, cat, desc);
+      tr.append(key, cat, desc);
       tr.dataset.name = sound.name.toLowerCase();
-      tr.dataset.number = sound.number;
+      tr.dataset.order = sound.order;
       return tr;
     }
 
@@ -125,9 +120,9 @@
     function sortRows() {
       const mode = sortSelect.value;
       const sorted = [...rows].sort((a, b) =>
-        mode === "alpha"
-          ? a.dataset.name.localeCompare(b.dataset.name, undefined, { numeric: true })
-          : Number(a.dataset.number) - Number(b.dataset.number)
+        mode === "newest"
+          ? Number(b.dataset.order) - Number(a.dataset.order)
+          : a.dataset.name.localeCompare(b.dataset.name, undefined, { numeric: true })
       );
       sorted.forEach(r => tbody.appendChild(r));
     }
@@ -146,7 +141,7 @@
           };
         })
         .filter(s => s.name)
-        .map((s, i) => ({ ...s, number: i + 1 })); // number = position in sounds.txt
+        .map((s, i) => ({ ...s, order: i + 1 })); // order = position in sounds.txt (used for "Newest")
 
       rows = sounds.map(makeRow);
       rows.forEach(r => tbody.appendChild(r));
@@ -154,7 +149,7 @@
       const latest = sounds[sounds.length - 1];
       if (latest) {
         subtitle.textContent =
-          `Search by keyword, number, category, or description. Click a keyword to copy it. Latest: ${latest.name} (#${latest.number}).`;
+          `Search by keyword, category, or description. Click a keyword to copy it. Latest: ${latest.name}.`;
       }
       sortRows();
       filterRows();
