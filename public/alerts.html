@@ -49,10 +49,53 @@
     .multi-icon { color: #3b78c2; font-size: 14px; margin-right: 3px; }
     #count { color: #666; margin: 10px 0; font-size: 14px; }
     @media (max-width: 600px) { body { margin-top: 18px; } th, td { padding: 8px; } }
+
+    /* ===== BONKERS CHRISTMAS MODE ===== */
+    .xmas-toggle { display: inline-block; margin: 0 0 12px 16px; padding: 8px 14px; font-size: 14px; font-weight: bold; border: 2px solid #245a9b; border-radius: 999px; background: white; color: #245a9b; cursor: pointer; }
+    .xmas-toggle:hover { background: #e8f1fc; }
+    .xmas-remember { display: inline-block; margin: 0 0 12px 12px; font-size: 14px; cursor: pointer; }
+    .xmas-remember input { margin-right: 6px; }
+    body.xmas .xmas-remember { background: #ffff00; color: #d40000; padding: 5px 12px; border: 3px dashed #ff00cc; border-radius: 999px; font-weight: bold; }
+    body.xmas { background: repeating-linear-gradient(45deg, #ff1a1a 0 20px, #00c43a 20px 40px, #ffffff 40px 60px); font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; color: #ffff00; }
+    body.xmas .back-link { color: #ffffff; background: #ff00cc; padding: 6px 12px; border: 3px dashed #ffff00; border-radius: 12px; text-shadow: 2px 2px #000; }
+    body.xmas .xmas-toggle { background: #ffff00; color: #d40000; border: 4px dotted #ff00cc; box-shadow: 4px 4px 0 #00a000; font-size: 16px; }
+    body.xmas .xmas-toggle:hover { background: #00ffea; }
+    body.xmas h1 { color: #ffffff; font-size: 44px; text-shadow: 3px 3px #ff0000, 6px 6px #00a000, 9px 9px #ffd700; }
+    body.xmas h1::before { content: "🎄🎅 "; }
+    body.xmas h1::after { content: " 🎁⛄"; }
+    body.xmas .subtitle, body.xmas #count { display: inline-block; background: #d40000; color: #ffff00; padding: 4px 10px; border: 3px solid #ffd700; border-radius: 8px; }
+    body.xmas #search { background: #ffff66; color: #b00000; border: 4px dotted #ff00cc; font-family: inherit; }
+    body.xmas #sort { background: #00ffea; color: #7a0000; border: 4px dashed #ff00cc; font-family: inherit; font-weight: bold; }
+    body.xmas .table-wrap { border: 8px ridge #ffd700; box-shadow: 0 0 0 6px #ff00cc, 0 0 24px 8px #00ffea; }
+    body.xmas table { background: #00a100; }
+    body.xmas th { background: #ff00cc; color: #00ffea; text-shadow: 2px 2px #000; border-bottom: 4px double #ffff00; }
+    body.xmas td, body.xmas th { border-bottom: 2px dashed #ffd700; }
+    body.xmas tbody tr:nth-child(odd) { background: #d40000; color: #ffff00; }
+    body.xmas tbody tr:nth-child(even) { background: #0a8f2a; color: #ffffff; }
+    body.xmas td.key { color: #00ffea; text-shadow: 1px 1px #000; }
+    body.xmas .shiny-badge { background: #ffff00; color: #d40000; border: 2px solid #ff00cc; }
+    body.xmas .multi-badge { background: #00ffea; color: #7a0070; border: 2px solid #ff00cc; }
+    body.xmas footer .back-link { color: #ffffff; }
+    @media (prefers-reduced-motion: no-preference) {
+      body.xmas { background-size: 85px 85px; animation: xmas-scroll 3s linear infinite; }
+      body.xmas h1 { animation: xmas-hue 2s linear infinite; }
+      body.xmas .table-wrap { animation: xmas-glow 1s steps(2, end) infinite; }
+      body.xmas th { animation: xmas-blink 1.2s steps(2, end) infinite; }
+    }
+    @keyframes xmas-scroll { to { background-position: 85px 0; } }
+    @keyframes xmas-hue { to { filter: hue-rotate(360deg); } }
+    @keyframes xmas-glow { 50% { box-shadow: 0 0 0 6px #ffff00, 0 0 24px 8px #ff1a1a; } }
+    @keyframes xmas-blink { 50% { background: #ffff00; color: #d40000; } }
   </style>
 </head>
-<body>
+<body class="xmas">
+  <script>
+    // Apply a saved "off" choice immediately so the page doesn't flash garish first.
+    try { if (localStorage.getItem("roarstream-xmas") === "off") document.body.classList.remove("xmas"); } catch (e) {}
+  </script>
   <a class="back-link" href="https://roarstream.com">&larr; Back to Roarstream.com</a>
+  <button id="xmas-toggle" class="xmas-toggle" type="button" aria-pressed="true">Turn off Christmas Mode</button>
+  <label class="xmas-remember"><input type="checkbox" id="xmas-remember"> Remember my choice</label>
   <h1>Soundboard List</h1>
   <p class="subtitle">Search by keyword, number, or description.</p>
   <div class="controls">
@@ -85,11 +128,11 @@
       <tr><td class="key">disappointed</td><td class="number">60</td><td>I am very disappointed owl</td></tr>
       <tr><td class="key">dognut</td><td class="number">77</td><td>Dog Nut Button</td></tr>
       <tr><td class="key">dragon</td><td class="number">43</td><td>SUMMON A REAL DRAGON</td></tr>
-<tr data-multi="true"><td class="key">dvd</td><td class="number">40</td><td>Space Jam DVD <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">dvd</td><td class="number">40</td><td>Space Jam DVD <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">egghead</td><td class="number">79</td><td>Egghead Likes His Booky Book Nerd Patrol Weiner Patrol</td></tr>
       <tr><td class="key">ellen</td><td class="number">80</td><td>Ellen I love Your Hair Universe of Energy</td></tr>
       <tr><td class="key">enjoying</td><td class="number">2</td><td>Johnny Somali - Enjoying the Stream? Punch Head</td></tr>
-<tr data-shiny="true"><td class="key">enoughofthat</td><td class="number">6</td><td>Family Guy Ugh Enough of That Beat With Ba <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">enoughofthat</td><td class="number">6</td><td>Family Guy Ugh Enough of That Beat With Ba <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">fallin</td><td class="number">57</td><td>Base Jump Fall Into Stream</td></tr>
       <tr><td class="key">fatniss</td><td class="number">8</td><td>Fatniss I&#x27;m Scared Little Bitch Stabbed Me</td></tr>
       <tr><td class="key">figure</td><td class="number">51</td><td>Waynes World Figure Something Out Okay Thumbs Up</td></tr>
@@ -97,7 +140,7 @@
       <tr><td class="key">fucking</td><td class="number">13</td><td>Bill Maher Fucking Thing Sucks</td></tr>
       <tr><td class="key">fun</td><td class="number">39</td><td>Looks Like They&#x27;re having a Lot of Fun! Yeah</td></tr>
       <tr><td class="key">gameover</td><td class="number">42</td><td>Raul Julia Game Over Street Fighter</td></tr>
-      <tr><td class="key">gandolf</td><td class="number">14</td><td>Gandolf Monday Graham Cracker Favorite Activity</td></tr>
+      <tr><td class="key">gandolf</td><td class="number">14</td><td>Gandalf Monday Graham Cracker Favorite Activity</td></tr>
       <tr><td class="key">gee</td><td class="number">68</td><td>Bluey Geeeee Relax</td></tr>
       <tr><td class="key">gijoe</td><td class="number">15</td><td>GI Joe Fall Oh Shit</td></tr>
       <tr><td class="key">goodluck</td><td class="number">16</td><td>Undertale Good Luck Everybody Else</td></tr>
@@ -118,7 +161,7 @@
       <tr><td class="key">nuts</td><td class="number">76</td><td>DEEZ NUTS! HA GOT EM</td></tr>
       <tr><td class="key">obama</td><td class="number">44</td><td>Obama What The Heck Are You Talking About</td></tr>
       <tr><td class="key">patrick</td><td class="number">63</td><td>Big Iron Patrick Krusty Krab</td></tr>
-<tr data-shiny="true"><td class="key">pies</td><td class="number">9</td><td>Wonderful Day for Pies Deltarune <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">pies</td><td class="number">9</td><td>Wonderful Day for Pies Deltarune <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">pirate</td><td class="number">30</td><td>Pirate March</td></tr>
       <tr><td class="key">piss</td><td class="number">31</td><td>Foghorn Leghorn Piss Too Darn Loud Stealth Mission</td></tr>
       <tr><td class="key">poggers</td><td class="number">32</td><td>Chucky Cheese POGGERS</td></tr>
@@ -126,7 +169,7 @@
       <tr><td class="key">purple</td><td class="number">34</td><td>DBJ Purple the Evil Emperor Cause He's Red</td></tr>
       <tr><td class="key">rain</td><td class="number">23</td><td>Raining on Me Money Smack</td></tr>
       <tr><td class="key">realdog</td><td class="number">28</td><td>It&#x27;s Not a Real Dog Say it With Me</td></tr>
-<tr data-shiny="true"><td class="key">salute</td><td class="number">22</td><td>Salute the Emperor Go Fuck Yourself <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+      <tr data-shiny="true"><td class="key">salute</td><td class="number">22</td><td>Salute the Emperor Go Fuck Yourself <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">sand</td><td class="number">82</td><td>Broadcast Brought To You By Sand</td></tr>
       <tr><td class="key">scientist</td><td class="number">1</td><td>Family Guy Call a Scientist</td></tr>
       <tr><td class="key">scissors</td><td class="number">59</td><td>You have to be careful with scissors Garrison Scissored all night long</td></tr>
@@ -135,7 +178,7 @@
       <tr><td class="key">shit</td><td class="number">3</td><td>You Have Just Shit Your Pants Oblivion We All Know</td></tr>
       <tr><td class="key">showcat</td><td class="number">38</td><td>Show a Cat</td></tr>
       <tr><td class="key">shutup</td><td class="number">62</td><td>Beavis and Butthead Shut Up</td></tr>
-      <tr><td class="key">sit</td><td class="number">83</td><td>Deltarune Name Something You'd Like Your Grilfriend to do to your face Sit On It</td></tr>
+      <tr><td class="key">sit</td><td class="number">83</td><td>Deltarune Name Something You'd Like Your Girlfriend to do to your face Sit On It</td></tr>
       <tr><td class="key">slap</td><td class="number">71</td><td>Cat Smack Slap Other Cat</td></tr>
       <tr><td class="key">snowball</td><td class="number">78</td><td>Dog Snowball Throw</td></tr>
       <tr><td class="key">somdance</td><td class="number">36</td><td>SOM Dance Stage Guy</td></tr>
@@ -148,7 +191,7 @@
       <tr><td class="key">thebaby</td><td class="number">81</td><td>I&#x27;m The Baby Gotta Love Me</td></tr>
       <tr><td class="key">thegym</td><td class="number">4</td><td>Family Guy Lois I&#x27;m At the Gym One Guy Follows Me Around Calls me Fat</td></tr>
       <tr><td class="key">thing</td><td class="number">64</td><td>Bird Do The Thing! So Sick</td></tr>
-<tr data-shiny="true"><td class="key">unionp</td><td class="number">48</td><td>Simpsons Union Pacific Doesn't Come by much anymore <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+      <tr data-shiny="true"><td class="key">unionp</td><td class="number">48</td><td>Simpsons Union Pacific Doesn't Come by much anymore <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">urinal</td><td class="number">49</td><td>Use a DIFFERENT URINAL</td></tr>
       <tr><td class="key">wakeup</td><td class="number">65</td><td>Cockatoo Dog Wake Up Initiate Combat</td></tr>
       <tr><td class="key">watch</td><td class="number">29</td><td>Superman Not Just a Watch Anywhere in the city I'll hear it and I'll come</td></tr>
@@ -157,11 +200,11 @@
       <tr><td class="key">wreckingball</td><td class="number">53</td><td>Wrecking Ball Squirrel</td></tr>
       <tr><td class="key">youshutup</td><td class="number">75</td><td>Will Ferrell You Shut Up So Fucking Scared Right Now</td></tr>
       <tr><td class="key">yuna</td><td class="number">10</td><td>Yuna Dancing People died and Yuna Dances</td></tr>
-      <tr><td class="key">labrador</td><td class="number">85</td><td>101 Dalmations Pongo Look I'm a Labrador</td></tr>
+      <tr><td class="key">labrador</td><td class="number">85</td><td>101 Dalmatians Pongo Look I'm a Labrador</td></tr>
       <tr><td class="key">phone</td><td class="number">86</td><td>The Simpsons Here's a Phone Call Someone Who Cares 911</td></tr>
-      <tr><td class="key">whatisthis</td><td class="number">87</td><td> Philomena Cunk saying "What the F*ck is this?" meme - Cunk on Life</td></tr>
+      <tr><td class="key">whatisthis</td><td class="number">87</td><td>Philomena Cunk saying "What the F*ck is this?" meme - Cunk on Life</td></tr>
       <tr><td class="key">boat</td><td class="number">88</td><td>Phil Swift Sawed This Boat in Half Flex Tape</td></tr>
-<tr data-shiny="true"><td class="key">highfive</td><td class="number">5</td><td>High Five! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">highfive</td><td class="number">5</td><td>High Five! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">hookers</td><td class="number">89</td><td>Futurama Dog Mascara Bunch of Hookers</td></tr>
       <tr><td class="key">giraffe</td><td class="number">90</td><td>I'm a Giraffe Mighty Morphin Power Rangers</td></tr>
       <tr><td class="key">grandfather</td><td class="number">91</td><td>Simpsons Can Your Grandfather Do This Old Jewish Man Dance</td></tr>
@@ -179,42 +222,45 @@
       <tr><td class="key">30or40</td><td class="number">103</td><td>ATHF Aqua Teen Hunger Force 30 or 40 years old</td></tr>
       <tr><td class="key">pbaby</td><td class="number">104</td><td>Peanut Butter Baby</td></tr>
       <tr><td class="key">levelup</td><td class="number">105</td><td>Level Up Castlevania Kick Meme</td></tr>
-<tr data-shiny="true"><td class="key">mustard</td><td class="number">106</td><td>Alice in Wonderland Mustard Mad Hatter Tea Party Silly <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+      <tr data-shiny="true"><td class="key">mustard</td><td class="number">106</td><td>Alice in Wonderland Mustard Mad Hatter Tea Party Silly <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">thetruth</td><td class="number">107</td><td>Family Guy NFL League Cheerleader Silence the Truth</td></tr>
       <tr><td class="key">mabel</td><td class="number">108</td><td>Mabel Tube Run Away Run Into Wall Parrot</td></tr>
       <tr><td class="key">goop</td><td class="number">109</td><td>Goop That Guy Nickelodeon Rat Cartoon</td></tr>
-<tr data-shiny="true"><td class="key">nicetouch</td><td class="number">110</td><td>Garfield Nice Touch! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">nicetouch</td><td class="number">110</td><td>Garfield Nice Touch! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
       <tr><td class="key">dogtreat</td><td class="number">111</td><td>Dog Treat - No Thank You</td></tr>
       <tr><td class="key">deer</td><td class="number">112</td><td>Deer Phil Collins Drum Kid Playset</td></tr>
-      <tr><td class="key">lame</td><td class="number">113</td><td>Doki Doki Literature Clib DDLC Game Grumps Lame Girl Club</td></tr>
-<tr data-shiny="true"><td class="key">icecream</td><td class="number">114</td><td>Family Guy Herbert Car Tricked Out To Look Like an Ice Cream Truck <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
-      <tr><td class="key">hail</td><td class="number">115</td><td>Hail to Gorbechov Pizza Hut</td></tr>
-      <tr><td class="key">respect</td><td class="number">116</td><td> Soldier shouts at Pete Hegseth's group to 'maintain an atmosphere of silence and respect'</td></tr>
+      <tr><td class="key">lame</td><td class="number">113</td><td>Doki Doki Literature Club DDLC Game Grumps Lame Girl Club</td></tr>
+      <tr data-multi="true"><td class="key">icecream</td><td class="number">114</td><td>Family Guy Herbert Car Tricked Out To Look Like an Ice Cream Truck <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr><td class="key">hail</td><td class="number">115</td><td>Hail to Gorbachev Pizza Hut</td></tr>
+      <tr><td class="key">respect</td><td class="number">116</td><td>Soldier shouts at Pete Hegseth's group to 'maintain an atmosphere of silence and respect'</td></tr>
       <tr><td class="key">everyonebuthim</td><td class="number">117</td><td>Family Guy Hi Everyone But Him Wave</td></tr>
-<tr data-shiny="true"><td class="key">dontsaveher</td><td class="number">118</td><td>Don't Save Her Mario Song Princess <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
-<tr data-shiny="true"><td class="key">bikes</td><td class="number">119</td><td>Family Guy Scruff Mcgruff Crime Dog Bikes Fell <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+      <tr data-multi="true"><td class="key">dontsaveher</td><td class="number">118</td><td>Don't Save Her Mario Song Princess <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-shiny="true"><td class="key">bikes</td><td class="number">119</td><td>Family Guy Scruff Mcgruff Crime Dog Bikes Fell <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">bingbong</td><td class="number">120</td><td>Fuck your life! Bing Bing! Bird</td></tr>
       <tr><td class="key">bi</td><td class="number">121</td><td>I had forgotten about Bisexuality Tidus Fayth FFX FF10</td></tr>
-<tr data-shiny="true"><td class="key">athiest</td><td class="number">122</td><td>Athiest.Mp4 <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
-<tr data-shiny="true"><td class="key">over</td><td class="number">123</td><td>Christmas is Already Over Shenmue <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
-      <tr><td class="key">johnson</td><td class="number">124</td><td>Grand Theft Auto 5 GTAVI Put Your Johnson Away Please Lester</td></tr>
+      <tr data-multi="true"><td class="key">atheist</td><td class="number">122</td><td>Atheist.Mp4 <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-multi="true"><td class="key">over</td><td class="number">123</td><td>Christmas is Already Over Shenmue <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr data-shiny="true"><td class="key">johnson</td><td class="number">124</td><td>Grand Theft Auto 5 GTAVI Put Your Johnson Away Please Lester <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
       <tr><td class="key">hard</td><td class="number">125</td><td>Simple and Clean It's Hard Link</td></tr>
       <tr><td class="key">devour</td><td class="number">126</td><td>Simpsons This Enormous Woman Will Devour Us All!</td></tr>
       <tr><td class="key">bullrun</td><td class="number">127</td><td>Family Guy Battle of Bull Run Shamus</td></tr>
       <tr><td class="key">stink</td><td class="number">128</td><td>Family Guy Stink of the Day Horse Cleveland Bath Tub Gag</td></tr>
-<tr data-shiny="true"><td class="key">stophand</td><td class="number">129</td><td>Family Guy You're Supposed to Stop For My Hand Crossing Guard <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
-    <tr><td class="key">slacks</td><td class="number">130</td><td>Family Guy Joe Chris Want Blue Jeans GETTING SLACKS!</td></tr>
-<tr data-multi="true"><td class="key">congratulations</td><td class="number">131</td><td>Neon Genesis Evangelion Congratulations! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr> 
-    <tr><td class="key">score</td><td class="number">132</td><td>The Time Machine Musical Would You Like to Hear a Selection of the Score? No</td></tr>
-    <tr><td class="key">lebron</td><td class="number">133</td><td>Lebron James Kid</td></tr>
-    <tr><td class="key">coward</td><td class="number">134</td><td>The Simpsons - Would a coward do THIS? Bye! Snake SMRPG Mario</td></tr>
-    <tr><td class="key">bestbi</td><td class="number">135</td><td>Game Grumps - Best Bi - I don't work here, I just fuck men and women</td></tr>
-    <tr><td class="key">ugay</td><td class="number">136</td><td>So Yeah You're Gay Xbox Message Violin</td></tr>
-    <tr><td class="key">saturday</td><td class="number">137</td><td>The Simpsons We're Not Going to Church Today Flanders</td></tr>
-    <tr><td class="key">cot</td><td class="number">138</td><td>The Simpsons Sleep In That Box, Just Move That Cot Out of the Way</td></tr>
-    <tr><td class="key">holidays</td><td class="number">139</td><td>LJ Echols - Between The Holidays If Your Left Leg Is Christmas</td></tr>
-<tr data-shiny="true"><td class="key">over</td><td class="number">140</td><td>Morgan and Morgan and Morgan <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>      
-    <tr><td class="key">loser</td><td class="number">141</td><td>Hank Hill Loser You're a Loser</td></tr>
+      <tr data-shiny="true"><td class="key">stophand</td><td class="number">129</td><td>Family Guy You're Supposed to Stop For My Hand Crossing Guard <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
+      <tr><td class="key">slacks</td><td class="number">130</td><td>Family Guy Joe Chris Want Blue Jeans GETTING SLACKS!</td></tr>
+      <tr data-multi="true"><td class="key">congratulations</td><td class="number">131</td><td>Neon Genesis Evangelion Congratulations! <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr><td class="key">score</td><td class="number">132</td><td>The Time Machine Musical Would You Like to Hear a Selection of the Score? No</td></tr>
+      <tr><td class="key">lebron</td><td class="number">133</td><td>Lebron James Kid</td></tr>
+      <tr><td class="key">coward</td><td class="number">134</td><td>The Simpsons - Would a coward do THIS? Bye! Snake SMRPG Mario</td></tr>
+      <tr><td class="key">bestbi</td><td class="number">135</td><td>Game Grumps - Best Bi - I don't work here, I just fuck men and women</td></tr>
+      <tr><td class="key">ugay</td><td class="number">136</td><td>So Yeah You're Gay Xbox Message Violin</td></tr>
+      <tr><td class="key">saturday</td><td class="number">137</td><td>The Simpsons We're Not Going to Church Today Flanders</td></tr>
+      <tr><td class="key">cot</td><td class="number">138</td><td>The Simpsons Sleep In That Box, Just Move That Cot Out of the Way</td></tr>
+      <tr><td class="key">holidays</td><td class="number">139</td><td>LJ Echols - Between The Holidays If Your Left Leg Is Christmas</td></tr>
+      <tr data-multi="true"><td class="key">morgan</td><td class="number">140</td><td>Morgan and Morgan and Morgan <span class="multi-badge" title="This alert has several results"><span class="multi-icon">❖</span> MULTI</span></td></tr>
+      <tr><td class="key">loser</td><td class="number">141</td><td>Hank Hill Loser You're a Loser</td></tr>
+      <tr><td class="key">nomads</td><td class="number">142</td><td>Beavis and Butthead Nomads in the Wasteland This Place Sucks</td></tr>
+      <tr><td class="key">decorations</td><td class="number">143</td><td>Family Guy Meg Help Me With the Christmas Decorations</td></tr>
+      <tr data-shiny="true"><td class="key">harmonica</td><td class="number">144</td><td>Vader Harmonica <span class="shiny-badge" title="A rare alternate version of this alert exists"><span class="shiny-star">✦</span> SHINY</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -251,6 +297,37 @@
     sortSelect.addEventListener("change", sortRows);
     sortRows(); // apply the default sort on load
     filterRows();
+
+    const XMAS_KEY = "roarstream-xmas";
+    const xmasBtn = document.getElementById("xmas-toggle");
+    const remember = document.getElementById("xmas-remember");
+
+    function applyXmas(on) {
+      document.body.classList.toggle("xmas", on);
+      xmasBtn.setAttribute("aria-pressed", on);
+      xmasBtn.textContent = on ? "Turn off Christmas Mode" : "🎄 Enable CHRISTMAS MODE";
+    }
+    function saveXmas() {
+      try { localStorage.setItem(XMAS_KEY, document.body.classList.contains("xmas") ? "on" : "off"); } catch (e) {}
+    }
+    function forgetXmas() {
+      try { localStorage.removeItem(XMAS_KEY); } catch (e) {}
+    }
+
+    let savedXmas = null;
+    try { savedXmas = localStorage.getItem(XMAS_KEY); } catch (e) {}
+    if (savedXmas === "on" || savedXmas === "off") {
+      applyXmas(savedXmas === "on");
+      remember.checked = true;
+    }
+
+    xmasBtn.addEventListener("click", () => {
+      applyXmas(!document.body.classList.contains("xmas"));
+      if (remember.checked) saveXmas();
+    });
+    remember.addEventListener("change", () => {
+      if (remember.checked) saveXmas(); else forgetXmas();
+    });
   </script>
 </body>
 </html>
